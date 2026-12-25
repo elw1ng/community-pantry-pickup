@@ -17,7 +17,7 @@ sequenceDiagram
         API-->>Web: 400 Bad Request with reason
         Web-->>Visitor: Show validation reason
     else Valid request
-        API->>DB: BEGIN IMMEDIATE; read visitor, duplicate requests, and stock
+        API->>DB: Begin immediate transaction and read visitor request and stock
         DB-->>API: Visitor, active request, and current item quantities
         alt An active request already exists for this window
             API-->>Web: 409 Conflict with the existing request reason
