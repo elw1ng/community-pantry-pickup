@@ -1,0 +1,27 @@
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Pantry Visitor" as Visitor
+actor "Pantry Coordinator" as Coordinator
+
+rectangle "Community Pantry Pickup" {
+  usecase "Search Available Food" as UC1
+  usecase "Request Pantry Pickup" as UC2
+  usecase "Cancel Pickup Request" as UC3
+  usecase "Record Donation" as UC4
+  usecase "Prepare Pickup" as UC5
+  usecase "Complete Pickup" as UC6
+}
+
+actor "SMS Service" as SMS <<system>>
+
+Visitor -- UC1
+Visitor -- UC2
+Visitor -- UC3
+Coordinator -- UC4
+Coordinator -- UC5
+Coordinator -- UC6
+UC2 -- SMS
+UC5 -- SMS
+@enduml

@@ -1,0 +1,13 @@
+{
+  "name": "community-pantry-pickup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Course model and API for community pantry pickups",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}
