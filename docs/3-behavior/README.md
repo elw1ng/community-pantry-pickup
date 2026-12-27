@@ -26,7 +26,7 @@ sequenceDiagram
             API-->>Web: 409 Conflict with reason and quantity when known
             Web-->>Visitor: Show why the request was refused
         else Request is unique and stock is available
-            API->>DB: Insert Submitted request and lines; subtract reserved stock
+            API->>DB: Insert Submitted request and lines and subtract reserved stock
             DB-->>API: Commit and return request reference
             API->>SMS: Send request reference and pickup window
             alt SMS Service accepts message
