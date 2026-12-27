@@ -35,7 +35,7 @@ sequenceDiagram
                 Web-->>Visitor: Show request reference and status
             else SMS Service unavailable
                 SMS-->>API: Delivery failed
-                API-->>Web: 201 Created; notification unavailable
+                API-->>Web: 201 Created with notification unavailable
                 Web-->>Visitor: Show request reference and SMS notice
             end
         end
